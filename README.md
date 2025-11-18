@@ -39,3 +39,6 @@ It was built using HTML and CSS as part of my web design coursework.
 ## References
 - Perfume Collection. 2023. Perfume inspiration and fragrance ideas. [online] Available at: https://www.perfumecollection.com
 - Body Care Essentials. 2024. Natural body butters and skincare tips. [online] Available at: https://www.bodycareessentials.com
+
+- 2025-11-18 — Part 3: Added JS accordion, Leaflet map, AJAX enquiry form validation, sitemap.xml, robots.txt; improved SEO meta tags.
+
