@@ -39,3 +39,36 @@ It was built using HTML and CSS as part of my web design coursework.
 ## References
 - Perfume Collection. 2023. Perfume inspiration and fragrance ideas. [online] Available at: https://www.perfumecollection.com
 - Body Care Essentials. 2024. Natural body butters and skincare tips. [online] Available at: https://www.bodycareessentials.com
+
+- 2025-11-18 — Part 3: Added JS accordion, Leaflet map, AJAX enquiry form validation, sitemap.xml, robots.txt; improved SEO meta tags.
+
+- # PART 3 — Enhancements
+
+## JavaScript Features Added
+- Accordion (FAQ)
+- Modal pop-up
+- Lightbox gallery
+- Dynamic product loading
+- Search filter
+- Leaflet interactive map
+- Form validation (Enquiry + Contact form)
+- Email generation for contact form
+
+## SEO Improvements
+- Added meta keywords + meta description
+- Added JSON-LD structured data
+- Created robots.txt
+- Created sitemap.xml
+- Optimised images with alt text
+
+## CHANGELOG
+### 2025-11-18
+- Added script.js with all interactive features
+- Implemented responsive improvements
+- Added SEO tags to all pages
+- Added robots.txt and sitemap.xml
+- Added form validation and email functionality
+- Added dynamic search and product rendering
+
+
+
