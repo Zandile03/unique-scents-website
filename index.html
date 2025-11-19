@@ -1,39 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | Unique Scents</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unique Scents — Personalized Perfumes & Body Butters</title>
+  <meta name="description" content="Unique Scents creates handmade personalized perfumes and body butters. Order custom scents from our Melrose studio." />
+  <meta name="keywords" content="perfume, body butter, handmade, personalized, natural scents" />
+  <meta property="og:title" content="Unique Scents — Personalized Perfumes" />
+  <meta property="og:description" content="Handmade personalized perfumes and body butters made with natural ingredients." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://Zandile03.github.io/unique-scents-website/" />
+  <meta property="og:image" content="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"Unique Scents",
+    "url":"https://Zandile03.github.io/unique-scents-website/",
+    "logo":"https://Zandile03.github.io/unique-scents-website/images/logo.png"
+  }
+  </script>
+</head>
+
+</script>
 </head>
 <body>
-<header>
-  <img src="logo.png" alt="UNIQUE SCENTS"class="logo" width="200" height="150">
 
-  
+ <header class="header">
+    <div class="wrap container">
+      <div class="brand">
+        <img src="logo.png" alt="UNIQUE SCENTS"class="logo" width="350" height="250">
+        <div>
+          <h1>Unique Scents</h1>
+          <p>Personalized perfumes & body butters</p>
+        </div>
   
   <nav>
 <div class="auth-links">
     <a href="signup.html" class="btn">Sign Up</a>
     <a href="login.html" class="btn secondary">Login</a>
+    <button class="mobile-toggle">MENU</button>
+
+ <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="enquiry.html">Enquiry</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+  
 </div>
- 
-    <ul>
-      <a href="index.html" class="active">Home</a><br>
-      <a href="about.html">About Us</a><br>
-      <a href="products.html">Products</a><br>
-      <a href="enquiry.html">Enquiry</a><br>
-      <a href="contact.html">Contact</a><br>
-    </ul>
-  </nav>
 </header>
 
+<section class="hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="card container">
+      <h1>Unique Scents — handmade for you</h1>
+      <p class="small-muted">Choose your notes, personalize your perfume and match it with a nourishing body butter.</p>
+      <div style>
+        <a href="products.html" class="btn">Shop Now</a>
+        <a href="about.html" class="btn secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+ <section class="section">
+    <div class="container center">
+      <h2 class="aos">Why Unique Scents?</h2>
+      <p class="small-muted aos">Handmade small-batch perfumes and body butters tailored to your style.</p>
+  
+    </div>
+ 
+<section class="section">
+    <div class="container center">
+      <h2 class="aos">Why Unique Scents?</h2>
+      <p class="small-muted aos">Handmade small-batch perfumes and body butters tailored to your style.</p>
+      <div class="grid" style="margin-top:20px">
+        <div class="card aos"><h3>Personalized</h3><p>Pick notes and we mix especially for you.</p></div>
+        <div class="card aos"><h3>Natural Ingredients</h3><p>We use natural oils and butter for rich moisturization.</p></div>
+        <div class="card aos"><h3>Local</h3><p>Made in Melrose, Johannesburg — supporting local artisans.</p></div>
+      </div>
+    </div>
+  </section>
+  
 <main>
-  <section class="hero">
-    <picture>
-  <source srcset="bodybutters.png 1200w, images/perfume-medium.jpg 768w" sizes="(max-width:480px) 100vw, (max-width:1024px) 50vw, 33vw">
-</picture>
-<main>
+   <section class="section">
+  <h1 class="center">Gallery</h1>
     <img src="bodybutters.png" alt="Perfume Collection">
     <img src="bodybutter2.png" alt="Perfume Collection">
     <h1> UNIQUE SCENTS WELCOMES YOU!!!</h1>
@@ -42,7 +97,18 @@
   </section>
 </main>
 
-<footer>
-</footer>
+  <footer style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:18px 0;margin-top:36px">
+    <div class="container center">
+      <p>© Unique Scents • Melrose, Johannesburg</p>
+      <div style="margin-top:8px">
+        <a href="#" style="color:white;margin-right:12px">Instagram</a>
+        <a href="#" style="color:white;margin-right:12px">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="toTop" title="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

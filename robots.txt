@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://Zandile03.github.io/unique-scents-website/sitemap.xml

@@ -5,32 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign Up</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <meta name="description" content="Unique Scents offers personalized handmade perfumes and body butters created with care.">
+<meta name="keywords" content="perfume, body butter, handmade scents, natural fragrances">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Unique Scents",
+  "url":"https://yourgithubusername.github.io/unique-scents-website/",
+  "logo":"images/logo.png"
+}
+</script>
 </head>
 <body>
   <header>
+     <header class="header"><div class="wrap container"><div class="brand"><div><h1>Unique Scents</h1></div></div></div></header>
     <h1>Sign Up</h1>
   </header>
 
   <main class="center-box">
-    <form action="signup_process.php" method="post" class="auth-form">
-      <h2>Create Your Account</h2>
-      
-      <label for="fullname">Full Name</label>
-      <input type="text" id="fullname" name="fullname" placeholder="Enter full name" required>
-
-      <label for="email">Email Address</label>
-      <input type="email" id="email" name="email" placeholder="Enter email" required>
-
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" placeholder="Enter password" required>
-
-      <label for="confirm-password">Confirm Password</label>
-      <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password">
-
-      <button type="submit" class="btn">Sign Up</button>
+    
+    <section class="section">
+      <div class="container center">
+        <h1>Sign Up</h1>
+        <form class="card" action="#" method="post">
+          <input name="fullname" class="input" placeholder="Full name" required>
+          <input name="email" class="input" type="email" placeholder="Email" required>
+          <input name="password" class="input" type="password" placeholder="Password" required>
+          <input name="confirm" class="input" type="password" placeholder="Confirm password" required>
+          <div style="display:flex;justify-content:flex-end"><button class="btn" type="submit">Create Account</button></div>
+        <button type="submit" class="btn">Sign Up</button>
       <p>Already have an account? <a href="login.html">Login here</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:18px 0;margin-top:36px"><div class="container center"><p>© Unique Scents</p></div></footer>
+  <script src="js/script.js"></script>
+      
     </form>
   </main>
+  <script src="js/script.js"></script>
+
 </body>
 </html>
 
+
+
+  
+
+  

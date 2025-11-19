@@ -1,26 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enquiry | Unique Scents</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enquiry — Unique Scents</title>
+  <meta name="description" content="Contact Unique Scents for product enquiries, volunteering or sponsorship opportunities." />
+  <meta name="keywords" content="enquiry, volunteer, sponsor, contact" />
+  <meta property="og:title" content="Enquiry — Unique Scents" />
+  <meta property="og:description" content="Ask about products or opportunities to volunteer or sponsor." />
+  <meta property="og:image" content="images/location1.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+
+
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Unique Scents",
+  "url":"https://yourgithubusername.github.io/unique-scents-website/",
+  "logo":"images/logo.png"
+}
+</script>
 </head>
 <body>
 <header>
   <img src="logo.png" alt="Unique Scents Logo" class="logo" width="200" height="150">
-  <nav>
-    <ul>
-      <a href="index.html" class="active">Home</a><br>
-      <a href="about.html" class="active">About Us</a><br>
-      <a href="products.html">Products</a><br>
-      <a href="enquiry.html">Enquiry</a><br>
-      <a href="contact.html">Contact</a><br>
-    </ul>
-  </nav>
-</header>
-
+  <header class="header">
+    <div class="wrap container">
+      <nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="enquiry.html" aria-current="page">Enquiry</a><a href="contact.html">Contact</a></nav>
+      <div class="auth"><a href="signup.html">Sign Up</a><a href="login.html" class="secondary">Login</a><button class="mobile-toggle">MENU</button></div>
+    </div>
+  </header>
+ 
 <body>
+  <main>
+    <section class="section">
+      <div class="container center">
+        <h1 class="aos">Make an Enquiry</h1>
+        <p class="small-muted aos">Ask about products, sponsorship or volunteering.</p>
+
   <h1>Make an Enquiry</h1>
   <form action="#" method="post">
     <div>
@@ -81,18 +100,28 @@
                     <option value="product">product Enquiry</option>
                     <option value="Investors">investors</option>
                     <option value="assistance">assistance enquiry</option>
-                    
-                    </select>
-                </td>
-             </tr>
-            
-        </table>
+                    <option value="Personalization">Personalization</option>
+                    <form id="enquiryForm" class="card">
+                    </table>
+                   <button type="submit" class="btn">Send Enquiry</button>
+<textarea id="details" class="input" placeholder="Tell us about your enquiry" required></textarea>
+          <div id="enquiryResult" style="display:none;color:green;margin-top:8px"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button class="btn" type="submit">Send Enquiry</button>
+          </div>
+        </form>
 
-    <button type="submit">Submit</button>
-  </form>
-</main>
-  </div>
-<footer>
-</footer>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:18px 0;margin-top:36px">
+    <div class="container center"><p>© Unique Scents</p></div>
+  </footer>
+  <button id="toTop" title="Back to top">↑</button>
+  <script src="js/script.js"></script>
 </body>
 </html>
+
+
+  

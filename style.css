@@ -1,0 +1,573 @@
+/*  style.css
+    Part 2 — CSS Reset, Base styles, Typography, Layout, Visuals, Responsive
+    Author: Student (Unique Scents)
+*/
+
+/* ---------------------------
+   1. RESET
+   --------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------
+   2. CSS VARIABLES (color scheme)
+   --------------------------- */
+:root{
+  --very-light-pink: #ffeef6;   /* default very light pink */
+  --bright-pink:     #ff2a8d;   /* very bright pink for header/nav */
+  --light-peach:     #fff0e6;   /* about page */
+  --light-blue:      #e6f6ff;   /* enquiry/explore */
+  --text-dark:       #222222;
+  --muted:           #666666;
+  --max-width:       1100px;
+  --base-font:       "Arial", sans-serif;
+  --radius:          10px;
+}
+
+/* ---------------------------
+   3. BASE STYLES
+   --------------------------- */
+/* base font size set to 20px as requested */
+html { font-size: 20px; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body {
+  font-family: var(--base-font);
+  font-size: 1rem;           /* 1rem = 20px */
+  line-height: 1.8;          /* requested */
+  color: var(--text-dark);
+  background-color: var(--very-light-pink);
+  min-height: 100vh;
+}
+
+/* Container utility */
+.container {
+  width: min(var(--max-width), 94vw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Links */
+a { color: inherit; text-decoration: none; }
+a:focus { outline: 3px dashed rgba(255,42,141,0.35); outline-offset: 3px; }
+
+/* ---------------------------
+   4. HEADER (logo on left + boxed auth) + centered nav row
+   Layout: left: auth+logo stacked, center: nav, right: empty for balance
+   --------------------------- */
+.site-header {
+  width: 100%;
+  background: var(--bright-pink); /* bright pink row */
+  color: white;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.site-header .container {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* left column: auth + logo */
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* boxed auth buttons (top-left corner) */
+.auth-box {
+  display: flex;
+  gap: 8px;
+}
+.auth-box a {
+  background: rgba(255,255,255,0.12);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.25);
+  font-weight: 700;
+}
+.auth-box a:hover,
+.auth-box a:focus { background: white; color: var(--bright-pink); }
+
+/* Logo below auth */
+.site-logo img {
+  width: 100px;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+/* center: nav (boxed links) */
+.site-nav {
+  display: flex;
+  justify-content: center;
+}
+.site-nav ul {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+}
+.site-nav a {
+  display: inline-block;
+  padding: 10px 18px;
+  color: white;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.12);
+}
+.site-nav a:hover,
+.site-nav a:focus { background: rgba(255,255,255,0.95); color: var(--bright-pink); }
+.site-nav a.active {
+  background: white;
+  color: var(--bright-pink);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* right column placeholder (keeps header balanced) */
+.header-right { display:block; }
+
+/* ---------------------------
+   5. PAGE SECTIONS: center all content
+   Use .page for non-home pages; .homepage for home
+   --------------------------- */
+/* both page types centered vertically + horizontally */
+.page, .homepage {
+  min-height: calc(100vh - 84px); /* subtract header height roughly */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+/* homepage has a collage background image (full cover) */
+.homepage {
+  background-image: url("../images/collage.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  color: white;
+}
+
+/* subtle overlay to improve legibility */
+.homepage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient( rgba(255,230,240,0.35), rgba(255,230,240,0.2) );
+  z-index:0;
+}
+.homepage > * { position: relative; z-index: 1; }
+
+/* page backgrounds for each page type */
+.page.about { background-color: var(--light-peach); }
+.page.products { background-color: var(--very-light-pink); }
+.page.enquiry  { background-color: var(--light-blue); }
+.page.contact  { background-color: var(--very-light-pink); }
+
+/* content width control */
+.page .content, .homepage .content {
+  width: min(900px, 92%);
+  margin: 0 auto;
+}
+
+/* ---------------------------
+   6. TYPOGRAPHY SCALE
+   Use rem relative units to scale from base 20px
+   --------------------------- */
+h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.6rem; }
+h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+p  { font-size: 1rem; color: var(--text-dark); margin-bottom: 1rem; line-height: 1.8; }
+
+/* small italics usage for subtle emphasis */
+.italic { font-style: italic; color: var(--muted); }
+
+/* call-to-action button style */
+.btn {
+  display:inline-block;
+  background: var(--bright-pink);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-top: 1rem;
+  box-shadow: 0 8px 18px rgba(255,42,141,0.15);
+  border: none;
+}
+.btn:hover, .btn:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255,42,141,0.22);
+}
+
+/* ---------------------------
+   7. FORMS (centered and neat)
+   --------------------------- */
+form {
+  width: 100%;
+  max-width: 620px;
+  margin: 1rem auto 0;
+  display: grid;
+  gap: 0.8rem;
+}
+input, textarea, select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.12);
+  font-size: 1rem;
+}
+textarea { min-height: 140px; resize: vertical; }
+
+/* ---------------------------
+   8. RESPONSIVE LAYOUT (breakpoints)
+   - Desktop: default (≥1024)
+   - Tablet: <=1024
+   - Mobile: <=480
+   --------------------------- */
+@media (max-width:1024px){
+  .site-header .container { grid-template-columns: 160px 1fr 120px; gap: 10px; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.4rem; }
+}
+
+@media (max-width:768px){
+  .site-header .container { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 10px; align-items: center; text-align:center; }
+  .header-left { flex-direction: row; justify-content:center; gap:12px; }
+  .site-nav ul { flex-wrap: wrap; justify-content:center; }
+  .homepage::before { background: linear-gradient( rgba(255,230,240,0.55), rgba(255,230,240,0.4) ); }
+  h1 { font-size: 1.8rem; }
+}
+
+@media (max-width:480px){
+  html { font-size: 18px; } /* slightly smaller base */
+  .site-nav a { padding: 8px 12px; font-size: 0.95rem; }
+  .site-logo img { width: 84px; }
+  .auth-box a { padding:6px 8px; font-size:0.95rem; }
+}
+
+/* ---------------------------
+   9. UTILITY CLASSES
+   --------------------------- */
+.center { text-align:center; margin: 0 auto; }
+.card { background: white; padding: 1.2rem; border-radius: var(--radius); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.small { font-size: 0.9rem; color: var(--muted); }
+
+/* ---------------------------
+   10. IMAGE HELPERS (responsive)
+   Example usage in HTML shown in products page.
+   --------------------------- */
+.responsive-img { width:100%; height:auto; display:block; border-radius:8px; object-fit:cover; }
+
+
+/* ---------------------------
+   AUTH BOX (Sign Up / Login buttons)
+   --------------------------- */
+.auth-box a {
+  background: white;
+  color: var(--bright-pink);
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 3px solid var(--bright-pink);   /* bright pink border */
+  font-weight: 700;
+}
+.auth-box a:hover,
+.auth-box a:focus { 
+  background: var(--bright-pink); 
+  color: white; 
+}
+
+/* ---------------------------
+   NAVIGATION MENU BOXES
+   --------------------------- */
+.site-nav a {
+  display: inline-block;
+  padding: 12px 20px;
+  background: white;
+  color: var(--bright-pink);
+  font-weight: 700;
+  border-radius: 8px;
+  border: 3px solid var(--bright-pink);   /* bright pink border */
+  transition: all 0.3s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus { 
+  background: var(--bright-pink); 
+  color: white; 
+}
+
+.site-nav a.active {
+  background: var(--bright-pink);
+  color: white;
+  box-shadow: 0 6px 18px rgba(255,42,141,0.3);
+}
+/* General page layout */
+section.page, section.homepage {
+  min-height: calc(100vh - 100px); /* fills screen minus header */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical center */
+  align-items: center;     /* horizontal center */
+  text-align: center;
+  padding: 40px;
+}
+
+/* Text formatting */
+section.page h1, section.homepage h1,
+section.page h2 {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+section.page p, section.homepage p {
+  max-width: 800px;
+  line-height: 1.8;
+}
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base styling */
+body {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #333;
+  background-color: #ffe6f0; /* default light pink */
+  min-height: 100vh;
+}
+
+/* Header & Navigation */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ff3399; /* bright pink */
+  padding: 10px 20px;
+}
+
+/* Logo */
+.logo img {
+  width: 90px;
+  height: auto;
+}
+
+/* Navigation links */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 15px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 8px 15px;
+  border: 2px solid white;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background-color: white;
+  color: #ff3399;
+}
+
+/* Login & Signup */
+.auth-links {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-links a {
+  text-decoration: none;
+  color: white;
+  background-color: #ff3399;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid white;
+  font-weight: bold;
+}
+
+.auth-links a:hover {
+  background-color: white;
+  color: #ff3399;
+}
+
+/* Smooth transition for all interactive elements */
+a, button, .btn, input {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Scale effect for buttons */
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+}
+
+/* Image hover zoom */
+.responsive-img:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+2. Box shadows and depth
+
+Give your sections and cards more depth.
+
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+3. Gradient backgrounds
+
+Flat colors can feel dull. Replace some backgrounds with gentle gradients.
+
+/* For buttons */
+.btn {
+  background: linear-gradient(135deg, #ff2a8d, #ff7bb0);
+}
+
+/* For headers */
+.site-header {
+  background: linear-gradient(90deg, #ff2a8d, #ff69b4);
+}
+
+4. Typography variations
+
+Use two complementary fonts: one for headings, one for body text.
+
+body { font-family: "Poppins", sans-serif; }
+h1, h2, h3 { font-family: "Playfair Display", serif; }
+
+(You can get free fonts from Google Fonts.)
+5. Subtle animations
+
+Make text fade or slide in on load.
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page .content, .homepage .content {
+  animation: fadeInUp 1s ease forwards;
+}
+
+6. Hover underline effect for nav links
+
+.site-nav a {
+  position: relative;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: white;
+  transition: width 0.3s ease;
+}
+.site-nav a:hover::after {
+  width: 100%;
+}
+
+7. Background patterns or textures
+
+Instead of flat colors, add subtle textures behind sections.
+Example for About page:
+
+.page.about {
+  background: linear-gradient(135deg, #fff0e6, #ffe5d1);
+  background-attachment: fixed;
+}
+
+8. Responsive “cards” for products
+
+Make your product page visually pleasing:
+
+.products .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.products .card img {
+  border-radius: 0.8rem;
+  transition: transform 0.3s ease;
+}
+.products .card img:hover {
+  transform: scale(1.05);
+}
+
+9. Footer with gradient + icons
+
+Add a footer that has social media icons.
+
+footer {
+  background: linear-gradient(90deg, #ff2a8d, #ff69b4);
+  padding: 1.5rem;
+  text-align: center;
+  color: white;
+}
+footer a {
+  margin: 0 10px;
+  color: white;
+  font-size: 1.2rem;
+}
+footer a:hover { color: #ffeef6; }
+
+
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: 1fr; /* single column */
+  }
+  /* tweak font sizes */
+  h1 { font-size: 2rem; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  html { font-size: 18px; } /* smaller base so rems scale down */
+  nav ul { flex-direction: column; gap: .6rem; }
+  .auth-box { display: none; } /* or make it small */
+}
+
+
+.hero {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.hero + .section {
+    margin-top: 0;
+    padding-top: 0;
+}

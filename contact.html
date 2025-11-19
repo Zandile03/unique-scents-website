@@ -1,23 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | Unique Scents</title>
-  <link rel="stylesheet" href="css/style.css">
+
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Unique Scents</title>
+  <meta name="description" content="Contact Unique Scents for orders or custom scent requests. Find locations and phone details here." />
+  <meta name="keywords" content="contact, Unique Scents, phone, email, locations" />
+  <meta property="og:title" content="Contact — Unique Scents" />
+  <meta property="og:description" content="Get in touch with Unique Scents for custom orders." />
+  <meta property="og:image" content="images/location2.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+
+
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Unique Scents",
+  "url":"https://yourgithubusername.github.io/unique-scents-website/",
+  "logo":"images/logo.png"
+}
+</script>
 </head>
 <body>
-<header>
-  <img src=" logo.png" alt="Unique Scents " class="logo" width="200" height="150">
-    <ul>
-       <a href="index.html" class="active">Home</a><br>
-      <a href="about.html" class="active">About Us</a><br>
-      <a href="products.html">Products</a><br>
-      <a href="enquiry.html">Enquiry</a><br>
-      <a href="contact.html">Contact</a><br>
-    </ul>
-  </nav>
-</header>
+
+
+    <header class="header">
+    <div class="wrap container">
+      <img src=" logo.png" alt="Unique Scents " class="logo" width="200" height="150">
+      <nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="enquiry.html">Enquiry</a><a href="contact.html" aria-current="page">Contact</a></nav>
+      <div class="auth"><a href="signup.html">Sign Up</a><a href="login.html" class="secondary">Login</a><button class="mobile-toggle">MENU</button></div>
+    </div>
+  </header>
 
 <main>
   <h1>Contact Us</h1>
@@ -28,23 +44,37 @@
 
   <h2>Location of uniquescents</h2>
   <img src="location.png" alt="Store Location " width="200"height="150">
-  
 
-  <form action="#" method="post">
-    <label for="name"> Name:</label>
-    <input type="text" id="name" name="name" required><br>
 
-    <label for="email"> Email:</label>
-    <input type="email" id="email" name="email" placeholder="your@email.com"><br>
+</form>
+<form id="contactForm" class="card">
+  <h3>Contact Us</h3>
+  <input id="cname" name="name" class="input-fancy" placeholder="Full name" required>
+  <input id="cemail" name="email" class="input-fancy" type="email" placeholder="Email address" required>
+  <select id="ctype" class="input-fancy"><option>General</option><option>Collab</option><option>Feedback</option></select>
+  <textarea id="cmessage" class="input-fancy" placeholder="Your message" required></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" type="submit">Send Message</button>
+  </div>
+</form>
 
-    <label for="message"> Message:</label>
-    <textarea id="message" name="message" required></textarea><br>
-    
-    <button type="submit">Send</button>
-  </form>
-</main>
+<h2 style="margin-top:20px" class="center aos">Find Us</h2>
+        <div id="map" class="aos" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </main>
 
+  <footer style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:18px 0;margin-top:36px">
+    <div class="container center"><p>© Unique Scents</p></div>
+  </footer>
+  <button id="toTop" title="Back to top">↑</button>
 <footer>
 </footer>
+<script src="js/script.js"></script>
+
 </body>
 </html>
+
+
+
+ 
